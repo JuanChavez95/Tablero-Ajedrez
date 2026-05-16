@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador de números primos JCCHM</title>
+
+    <meta name="author" content="Juan Carlos Chavez Machaca">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body{
+            background:orange;
+        }
+        .square{
+            aspect-ratio:1/1;
+            padding:5px;
+            overflow:hidden;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            font-size:12px;
+            text-align:center;
+        }
+
+        .white{
+            background-color:#f0d9b5;
+        }
+
+        .black{
+            background-color:#b58863;
+            color:white;
+        }
+
+        .square iframe,
+        .square video,
+        .square img{
+            width:100%;
+            height:100%;
+            object-fit:cover;
+            border:none;
+        }
+
+        .square button,
+        .square input,
+        .square p{
+            z-index:2;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container my-5">
+
+    <h3 class="text-center mb-4 text-white">
+    Generador Números Primos JCCHM
+    </h3>
+
+    <div class="border border-dark shadow">
+
+    <!-- FILA 1 -->
+    <div class="row g-0">
+
+    <div class="col square white">
+    <button onclick="generar()">Crear</button>
+    </div>
+
+    <div class="col square black"></div>
+
+    <div class="col square white">
+    <input type="number" readonly id="limite" value="100">
+    </div>
+
+    <div class="col square black"></div>
+
+    <div class="col square white">
+    <p id="resultado"></p>
+    </div>
+
+    <div class="col square black"></div>
+
+    <div class="col square white">
+    <img src="https://cdn.freecodecamp.org/curriculum/cat-photo-app/relaxing-cat.jpg">
+    </div>
+
+    <div class="col square black"></div>
+
+    </div>
+
+    <!-- FILA 2 -->
+    <div class="row g-0">
+
+    <div class="col square black"></div>
+
+    <div class="col square white">
+    <iframe
+    src="https://www.youtube.com/embed/gtxRvzxfEH8?autoplay=1&mute=1&playsinline=1"
+    allow="autoplay"
+    allowfullscreen>
+    </iframe>
+    </div>
+
+    <div class="col square black"></div>
+
+    <div class="col square white">
+    <img src="https://ep01.epimg.net/verne/imagenes/2016/11/24/mexico/1479944532_535996_1479946690_noticia_normal.jpg">
+    </div>
+
+    <div class="col square black"></div>
+
+    <div class="col square white">
+    <iframe
+    src="https://www.youtube.com/embed/aJoWUYS9KV0?autoplay=1&mute=1&playsinline=1"
+    allow="autoplay"
+    allowfullscreen>
+    </iframe>
+    </div>
+
+    <div class="col square black"></div>
+
+    <div class="col square white">
+    <img src="https://images.unsplash.com/photo-1518791841217-8f162f1e1131?q=80&w=1000&auto=format&fit=crop">
+    </div>
+
+    </div>
+
+    <!-- FILA 3 -->
+    <div class="row g-0">
+
+    <div class="col square white">
+    <img src="https://res.cloudinary.com/dpfoul2dc/image/upload/v1778876353/qr_pagos/bsx0ruh5ehmd35ysmeoi.png">
+    </div>
+
+    <div class="col square black"></div>
+
+    <div class="col square white">
+    <iframe
+    src="https://www.youtube.com/embed/gtxRvzxfEH8?autoplay=1&mute=1&playsinline=1"
+    allow="autoplay"
+    allowfullscreen>
+    </iframe>
+    </div>
+
+    <div class="col square black"></div>
+
+    <div class="col square white">
+    <img src="https://res.cloudinary.com/dpfoul2dc/image/upload/v1778874476/referencias/afzdkpuunkfe9to8sswe.png">
+    </div>
+
+    <div class="col square black"></div>
+
+    <div class="col square white">
+    <iframe
+    src="https://www.youtube.com/embed/aJoWUYS9KV0?autoplay=1&mute=1&playsinline=1"
+    allow="autoplay"
+    allowfullscreen>
+    </iframe>
+    </div>
+
+    <div class="col square black"></div>
+
+    </div>
+
+    <!-- FILA 4 -->
+    <div class="row g-0">
+
+    <div class="col square black"></div>
+
+    <div class="col square white">
+    <img src="https://res.cloudinary.com/dpfoul2dc/image/upload/v1778874476/referencias/afzdkpuunkfe9to8sswe.png">
+    </div>
+
+    <div class="col square black"></div>
+
+    <div class="col square white">
+    <iframe
+    src="https://www.youtube.com/embed/gtxRvzxfEH8?autoplay=1&mute=1&playsinline=1"
+    allow="autoplay"
+    allowfullscreen>
+    </iframe>
+    </div>
+
+    <div class="col square black"></div>
+
+    <div class="col square white">
+    <img src="https://res.cloudinary.com/dpfoul2dc/image/upload/v1778874681/referencias/ah36davu8miqcfyqrtza.png">
+    </div>
+
+    <div class="col square black"></div>
+
+    <div class="col square white">
+    <iframe
+    src="https://www.youtube.com/embed/aJoWUYS9KV0?autoplay=1&mute=1&playsinline=1"
+    allow="autoplay"
+    allowfullscreen>
+    </iframe>
+    </div>
+
+    </div>
+
+    <!-- FILA 5 -->
+    <div class="row g-0">
+
+    <div class="col square white">
+    <img src="https://res.cloudinary.com/dpfoul2dc/image/upload/v1778874681/referencias/ah36davu8miqcfyqrtza.png">
+    </div>
+
+    <div class="col square black"></div>
+
+    <div class="col square white">
+    <iframe
+    src="https://www.youtube.com/embed/gtxRvzxfEH8?autoplay=1&mute=1&playsinline=1"
+    allow="autoplay"
+    allowfullscreen>
+    </iframe>
+    </div>
+
+    <div class="col square black"></div>
+
+    <div class="col square white">
+    <img src="https://res.cloudinary.com/dpfoul2dc/image/upload/v1778940383/1_yisues.png">
+    </div>
+
+    <div class="col square black"></div>
+
+    <div class="col square white">
+    <iframe
+    src="https://www.youtube.com/embed/aJoWUYS9KV0?autoplay=1&mute=1&playsinline=1"
+    allow="autoplay"
+    allowfullscreen>
+    </iframe>
+    </div>
+
+    <div class="col square black"></div>
+
+    </div>
+
+    <!-- FILA 6 -->
+    <div class="row g-0">
+
+    <div class="col square black"></div>
+
+    <div class="col square white">
+    <img src="https://res.cloudinary.com/dpfoul2dc/image/upload/v1778940383/1_yisues.png">
+    </div>
+
+    <div class="col square black"></div>
+
+    <div class="col square white">
+    <iframe
+    src="https://www.youtube.com/embed/gtxRvzxfEH8?autoplay=1&mute=1&playsinline=1"
+    allow="autoplay"
+    allowfullscreen>
+    </iframe>
+    </div>
+
+    <div class="col square black"></div>
+
+    <div class="col square white">
+    <img src="https://picsum.photos/300?8">
+    </div>
+
+    <div class="col square black"></div>
+
+    <div class="col square white">
+    <iframe
+    src="https://www.youtube.com/embed/aJoWUYS9KV0?autoplay=1&mute=1&playsinline=1"
+    allow="autoplay"
+    allowfullscreen>
+    </iframe>
+    </div>
+
+    </div>
+
+    <!-- FILA 7 -->
+    <div class="row g-0">
+
+    <div class="col square white">
+    <img src="https://picsum.photos/300?9">
+    </div>
+
+    <div class="col square black"></div>
+
+    <div class="col square white">
+    <iframe
+    src="https://www.youtube.com/embed/gtxRvzxfEH8?autoplay=1&mute=1&playsinline=1"
+    allow="autoplay"
+    allowfullscreen>
+    </iframe>
+    </div>
+
+    <div class="col square black"></div>
+
+    <div class="col square white">
+    <img src="https://picsum.photos/300?10">
+    </div>
+
+    <div class="col square black"></div>
+
+    <div class="col square white">
+    <iframe
+    src="https://www.youtube.com/embed/aJoWUYS9KV0?autoplay=1&mute=1&playsinline=1"
+    allow="autoplay"
+    allowfullscreen>
+    </iframe>
+    </div>
+
+    <div class="col square black"></div>
+
+    </div>
+
+    <!-- FILA 8 -->
+    <div class="row g-0">
+
+    <div class="col square black"></div>
+
+    <div class="col square white">
+    <img src="https://picsum.photos/300?11">
+    </div>
+
+    <div class="col square black"></div>
+
+    <div class="col square white">
+    <iframe
+    src="https://www.youtube.com/embed/gtxRvzxfEH8?autoplay=1&mute=1&playsinline=1"
+    allow="autoplay"
+    allowfullscreen>
+    </iframe>
+    </div>
+
+    <div class="col square black"></div>
+
+    <div class="col square white">
+    <img src="https://picsum.photos/300?12">
+    </div>
+
+    <div class="col square black"></div>
+
+    <div class="col square white">
+    <iframe
+    src="https://www.youtube.com/embed/aJoWUYS9KV0?autoplay=1&mute=1&playsinline=1"
+    allow="autoplay"
+    allowfullscreen>
+    </iframe>
+    </div>
+
+    </div>
+
+    </div>
+    </div>
+
+    <script>
+
+    function esPrimo(n){
+    if(n<2) return false;
+
+    for(let i=2;i<=Math.sqrt(n);i++){
+    if(n%i===0) return false;
+    }
+
+    return true;
+    }
+
+    function generar(){
+
+    const limite=parseInt(document.getElementById("limite").value);
+
+    const primos=[];
+
+    let contador=0;
+    let i=2;
+
+    while(contador<100){
+
+    if(esPrimo(i)){
+    contador++;
+    primos.push(i);
+    }
+
+    i++;
+    }
+
+    document.getElementById("resultado").textContent=
+    primos.length>0 ? primos.join(", ") : "No hay primos.";
+
+    }
+
+    </script>
+
+</body>
+</html>
